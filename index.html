@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Metadata -->
+  <title>Aether LMS - High-Fidelity Learning Management System</title>
+  <meta name="description" content="Aether is a premium, full-stack conceptual Learning Management System designed to manage courses, assessments, direct messaging, and certificates with high-fidelity analytics dashboards.">
+  <meta name="keywords" content="LMS, learning management system, online courses, educational software, student portal, quiz grading, course certificate">
+  
+  <!-- Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Main Application Wrapper -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar" aria-label="Main Navigation">
+      <div class="logo-container">
+        <div class="logo-icon" id="logo-branding-icon">Æ</div>
+        <div class="logo-text">Aether LMS</div>
+      </div>
+      
+      <nav style="flex-grow: 1;">
+        <ul class="sidebar-menu">
+          <li class="sidebar-item active" data-view="dashboard" id="nav-dashboard">
+            <a href="#">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="sidebar-item" data-view="courses" id="nav-courses">
+            <a href="#">
+              <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15z"/></svg>
+              <span>Course Catalog</span>
+            </a>
+          </li>
+          <li class="sidebar-item" data-view="discussions" id="nav-discussions">
+            <a href="#">
+              <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>Discussions</span>
+            </a>
+          </li>
+          <li class="sidebar-item" data-view="inbox" id="nav-inbox">
+            <a href="#">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span>Inbox</span>
+            </a>
+          </li>
+          <li class="sidebar-item" data-view="admin" id="nav-admin" style="display: none;">
+            <a href="#">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Admin Console</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile" id="sidebar-user-card">
+          <div class="user-avatar" id="header-avatar">AJ</div>
+          <div class="user-info">
+            <span class="user-name" id="header-username">Alex Johnson</span>
+            <span class="user-role" id="header-role">student</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Header Actions and Role Swapper -->
+    <header class="app-header">
+      <div class="header-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Search lessons or topics..." id="search-input" aria-label="Search Catalog">
+      </div>
+
+      <div class="header-actions">
+        <!-- Role Swapper for Demonstration -->
+        <div class="role-toggle-pill" aria-label="Toggle demo profiles">
+          <button class="role-btn active" data-role="student" id="role-btn-student">Student</button>
+          <button class="role-btn" data-role="instructor" id="role-btn-instructor">Instructor</button>
+          <button class="role-btn" data-role="admin" id="role-btn-admin">Admin</button>
+        </div>
+
+        <div class="notification-badge" aria-label="Notifications" id="btn-notifications">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <div class="notification-dot"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main dynamic layout target -->
+    <main class="app-main" id="main-content-area" aria-live="polite">
+      <!-- Dynamically filled by app.js -->
+    </main>
+
+  </div>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- Modal: Write Announcement -->
+  <div class="modal-overlay" id="modal-announcement" role="dialog" aria-labelledby="announcement-modal-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="announcement-modal-title">Post New Announcement</h3>
+        <button class="close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="form-group">
+        <label for="ann-title-input">Announcement Title</label>
+        <input type="text" id="ann-title-input" class="form-control" placeholder="e.g. Extended Lab Access Hours">
+      </div>
+      <div class="form-group">
+        <label for="ann-tag-input">Importance Tag</label>
+        <select id="ann-tag-input" class="form-control" style="background: var(--bg-primary);">
+          <option value="Urgent">Urgent</option>
+          <option value="Maintenance">Maintenance</option>
+          <option value="Info">Info</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="ann-desc-input">Announcement Details</label>
+        <textarea id="ann-desc-input" class="form-control" rows="4" placeholder="Type core announcements and syllabus reminders..."></textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:20px;">
+        <button class="btn btn-secondary btn-close-modal">Cancel</button>
+        <button class="btn btn-primary" onclick="window.app.submitAnnouncement()">Publish Announcement</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Create Forum Thread Topic -->
+  <div class="modal-overlay" id="modal-thread" role="dialog" aria-labelledby="thread-modal-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="thread-modal-title">Open Discussion Topic</h3>
+        <button class="close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="form-group">
+        <label for="thread-title-input">Topic Title</label>
+        <input type="text" id="thread-title-input" class="form-control" placeholder="e.g. Express Route matching error">
+      </div>
+      <div class="form-group">
+        <label for="discussions-course-select">Related Course</label>
+        <select id="discussions-course-select" class="form-control" style="background: var(--bg-primary);">
+          <!-- Populated dynamically -->
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="thread-desc-input">Topic Details</label>
+        <textarea id="thread-desc-input" class="form-control" rows="4" placeholder="Explain your query, console error messages, or feedback details..."></textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:20px;">
+        <button class="btn btn-secondary btn-close-modal">Cancel</button>
+        <button class="btn btn-primary" onclick="window.app.submitNewThread()">Open Topic</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Lesson to Module -->
+  <div class="modal-overlay" id="modal-lesson" role="dialog" aria-labelledby="lesson-modal-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="lesson-modal-title">Add Syllabus Lesson</h3>
+        <button class="close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="form-group">
+        <label for="lesson-title-input">Lesson Title</label>
+        <input type="text" id="lesson-title-input" class="form-control" placeholder="e.g. 1.3 Box-sizing and Layout hacks">
+      </div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+        <div class="form-group">
+          <label for="lesson-type-input">Format</label>
+          <select id="lesson-type-input" class="form-control" style="background: var(--bg-primary);">
+            <option value="video">Video Lecture</option>
+            <option value="document">Documentation / Text</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="lesson-dur-input">Duration</label>
+          <input type="text" id="lesson-dur-input" class="form-control" placeholder="e.g. 12 mins">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="lesson-desc-input">Lesson Content</label>
+        <textarea id="lesson-desc-input" class="form-control" rows="4" placeholder="Provide documentation text details or lesson summaries..."></textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:20px;">
+        <button class="btn btn-secondary btn-close-modal">Cancel</button>
+        <button class="btn btn-primary" onclick="window.app.submitAddLesson()">Save Lesson</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Quiz Question -->
+  <div class="modal-overlay" id="modal-question" role="dialog" aria-labelledby="question-modal-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="question-modal-title">Create Exam Question</h3>
+        <button class="close-btn" aria-label="Close &times;"></button>
+      </div>
+      <div class="form-group">
+        <label for="q-text-input">Question Statement</label>
+        <input type="text" id="q-text-input" class="form-control" placeholder="e.g. What does API stand for?">
+      </div>
+      <div class="form-group" style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+        <div>
+          <label for="q-optA-input">Option A</label>
+          <input type="text" id="q-optA-input" class="form-control" placeholder="Answer A" required>
+        </div>
+        <div>
+          <label for="q-optB-input">Option B</label>
+          <input type="text" id="q-optB-input" class="form-control" placeholder="Answer B" required>
+        </div>
+        <div>
+          <label for="q-optC-input">Option C</label>
+          <input type="text" id="q-optC-input" class="form-control" placeholder="Answer C" required>
+        </div>
+        <div>
+          <label for="q-optD-input">Option D</label>
+          <input type="text" id="q-optD-input" class="form-control" placeholder="Answer D" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="q-correct-input">Correct Answer Option</label>
+        <select id="q-correct-input" class="form-control" style="background: var(--bg-primary);">
+          <option value="0">Option A</option>
+          <option value="1">Option B</option>
+          <option value="2">Option C</option>
+          <option value="3">Option D</option>
+        </select>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:20px;">
+        <button class="btn btn-secondary btn-close-modal">Cancel</button>
+        <button class="btn btn-primary" onclick="window.app.submitAddQuestion()">Save Question</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
